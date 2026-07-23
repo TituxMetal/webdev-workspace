@@ -1,0 +1,17 @@
+# Allowlist: track workspace doctrine only.
+# Dated projects each have their own git repo — never nest them here.
+
+/*
+!/.gitignore
+!/README.md
+!/AGENTS.md
+!/_TEMPLATE/
+!/_INCUBATOR/
+
+# Safety nets inside tracked trees
+**/.DS_Store
+**/Thumbs.db
+**/*~
+**/*.swp
+**/.env
+**/.env.*
