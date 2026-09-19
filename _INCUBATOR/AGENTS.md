@@ -1,63 +1,85 @@
-# _INCUBATOR — les idées avant qu'elles soient des projets
+# `_INCUBATOR` — ideas before they are projects
 
-Ici on **incube des idées, pas du code**. Une session lancée ici sert à faire
-mûrir une graine sur le papier. **Aucune implémentation, jamais.**
+Seeds. No code, ever.
 
-## Deux skills, deux origines de matière
+## One skill
 
-C'est la distinction la plus importante de ce dossier, et elle ne dépend **pas**
-de la taille de l'idée mais de **d'où elle vient** :
+A seed comes out of `ce-ideate`: it generates and weighs directions when there is
+nothing to explore yet. Everything downstream happens in a project.
 
-| D'où vient la matière | Skill | Pourquoi |
-|---|---|---|
-| **Du cerveau, à froid.** Un truc vague, pas de but, pas de contour, juste une envie ou une intuition | `ce-ideate` | Il n'y a rien à explorer encore — il faut d'abord **générer et évaluer des directions**. Brainstormer un truc sans forme, c'est brainstormer dans le vide. |
-| **D'un écrit ou d'un existant.** Un doc déjà rédigé, une vieille spec, un ancien projet mal documenté qu'on veut faire renaître | `ce-brainstorm` | La matière existe déjà : le travail est de la **relire, la questionner, en tirer un plan requirements-only**. |
+## The seed file
 
-Autrement dit : `ce-ideate` **fait apparaître** la matière, `ce-brainstorm` la
-**travaille**. Une idée neuve passe souvent par les deux, dans cet ordre.
+`_INCUBATOR/YYYY-MM-DD-{slug}.md`, flat, in markdown:
 
-Cas particulier — la **réincubation** : un vieux code dont la mission n'a jamais
-été réfléchie entre par `ce-brainstorm`. Le code est un **input**, un témoin ; on
-le relit comme contexte, on ne repart pas de lui. Le vieux projet, lui, bascule
-en nature « référence » et dort.
+```yaml
+---
+title: "…"
+date: YYYY-MM-DD
+participants: [titux, …]
+related:            # optional
+  - …
+---
+```
 
-## L'invariant : l'arborescence EST l'état
+**The work comes from `ce-ideate`; the path comes from here.** In a repo, the skill
+writes `<root>/ideation/YYYY-MM-DD-<topic>-ideation.<ext>`, HTML by default — and
+`_INCUBATOR/` sits *inside* the `webdev-workspace` repo. Three deliberate deviations:
+the folder, the filename, the format. The artifact lands at the path above.
 
-Pas de champ « status », pas de métadonnée à tenir à jour. La **place** du
-fichier dit tout.
+No skeleton is imposed on the body, and there is no `status` key: the file's position
+*is* its state.
 
-| Ce que tu vois en listant `_INCUBATOR/` | Ce que ça veut dire |
+## The invariant: the tree is the state
+
+| What you see in `_INCUBATOR/` | What it means |
 |---|---|
-| `AAAA-MM-JJ-{slug}.md` (fichier daté à la racine) | **graine dormante, brute** — capture rapide, pas encore brainstormée |
-| `AAAA-MM-JJ-{slug}-brainstorm.md` (fichier daté à la racine) | **graine dormante, brainstormée** — sortie de `ce-brainstorm` |
-| `{slug}/` (dossier **sans date**) | **graine germée** — un projet daté `AAAAMMJJ-{slug}/` vit dans `~/webdev/` |
+| `YYYY-MM-DD-{slug}.md` | a **dormant** seed |
+| `{slug}/` (no date) | a **germinated** seed |
+| `{slug}/README.md` | the germinated seed's append-only journal |
 
-Le suffixe `-brainstorm` dit l'avancement : présent = brainstormée, absent =
-graine brute. **Les deux ont leur place à la racine.**
+`grimoire-arch/` predates this invariant — it holds two dormant seeds and no journal.
+It is left as it is: the invariant governs germinations from 2026-09-19 onward.
 
-## La germination est un geste manuel
+## Germination is a manual act
 
-Rien ne germe tout seul, et **aucun agent ne fait germer une graine de sa propre
-initiative**. Germer, c'est :
+No agent germinates a seed on its own initiative. Germinating:
 
-1. tu crées le projet daté `~/webdev/AAAAMMJJ-{slug}/` en copiant le gabarit
-   (`cp -r ../_TEMPLATE/ ../AAAAMMJJ-{slug}/`) et tu remplis sa mission ;
-2. tu crées `_INCUBATOR/{slug}/` (sans date) et tu y **déplaces** le brainstorm.
+1. create the dated project `~/webdev/YYYYMMDD-{slug}/` by copying the scaffold, and
+   fix its mission;
+2. create `_INCUBATOR/{slug}/`, move the seed's artifacts into it, and write
+   `README.md` — the frozen head, then the first journal entry.
 
-C'est l'acte de validation. C'est une décision, pas une étape de workflow.
+The incubator folder stays **undated** (the identity); the project is **dated** (its
+birth). That asymmetry is the point.
 
-Asymétrie voulue : le dossier de l'incubateur reste **sans date** (c'est
-l'archive, l'identité) ; le projet dans `~/webdev/` est **daté** (sa naissance
-compte).
+## The journal
 
-## Règles
+A frozen head that does not perish, then dated entries that are never rewritten:
 
-- **Pas de code. Jamais.** Pas de scaffold, pas de dépendances, pas de projet
-  créé depuis ici.
-- À la racine : **uniquement** des graines datées, brutes ou brainstormées.
-- Les sous-dossiers sont **signifiants** (germination), pas du rangement libre.
-- Ne pas faire germer une graine sans qu'on l'ait demandé.
-- Ne pas supprimer une graine dormante parce qu'elle est vieille — **dormir est
-  un état valide**, pas un oubli.
-- Langue de la doc : règle du labo dans [`../AGENTS.md`](../AGENTS.md) — suivre
-  la langue en place, demander si ambigu, jamais de FR/EN mêlés.
+```markdown
+---
+germinated: YYYY-MM-DD
+project: YYYYMMDD-{slug}
+repo: git@github.com:…
+---
+
+Origin: <seed file> — <the idea in one line>.
+
+## Journal
+
+- **YYYY-MM-DD** — germination. Scaffold copied, mission fixed.
+- **YYYY-MM-DD** — <datable fact: a release, a shipped slice, a change of direction>
+```
+
+Write on a **datable milestone**, never "when I think of it". The obligation has a
+mechanical home: [`../AGENTS.md`](../AGENTS.md).
+
+## Rules
+
+- Seeds only: no scaffold, no dependencies, no project created from this folder.
+- At the root: seed files only. `{slug}/` means germinated.
+- A dormant seed stays. Sleeping is a valid state, not an oversight.
+- An idea born inside an advanced project never moves up here: it stays in that
+  project's `docs/ideation/`, and the incubator stays a cold room.
+- `grill-with-docs` is a project skill: it writes `CONTEXT.md` and `docs/adr/` at the
+  repo root, which here would be the doctrine repo.
