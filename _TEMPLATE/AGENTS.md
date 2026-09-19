@@ -1,67 +1,79 @@
-# {NOM DU PROJET}
+# {PROJECT NAME}
 
-> **Gabarit.** Remplace les `{…}`, puis supprime cette ligne.
+> **Template.** Replace every `{…}`, then delete this line.
 
 ## Mission
 
-{Trois lignes maximum : ce que fait ce projet, pour qui, et ce qui serait vrai
-s'il réussissait.}
+{Three lines at most: what this project does, for whom, and what would be true if it
+succeeded.}
 
-Si tu ne peux pas l'écrire, le projet n'est pas prêt à sortir de l'incubateur —
-retour au brainstorm. Une doctrine sans mission produit de la doc générique.
+A mission you cannot write means the project is not ready to leave the incubator — back
+to the brainstorm. Doctrine without a mission produces generic docs.
 
 ## Stack
 
-{Langage, framework, gestionnaire de paquets, base de données. Une ligne.}
+{Language, framework, package manager, database. One line.}
 
-## Vérifier
+## Verify
 
-Avant de déclarer une tâche finie, ces commandes doivent passer :
+Before a task is called done, these pass:
 
-| Quoi | Commande |
+| What | Command |
 |---|---|
 | Build | `{…}` |
 | Tests | `{…}` |
 | Lint / types | `{…}` |
 
-Un agent qui ne peut pas lancer ces commandes le **dit**. Il ne déclare pas une
-tâche finie sur la seule lecture du code.
+An agent that cannot run them **says so**. It does not call a task done on a reading of
+the code alone.
 
-## Langue
+## Language
 
-- Doc de ce projet : **{FR|EN}** — verrouillé au démarrage, ne change plus.
-- Le code est toujours en **anglais** : identifiants, commentaires, noms de
-  fichiers de code. Sans exception.
-- Jamais de français et d'anglais mêlés dans un même fichier.
+- This project's docs: **{EN|FR}** — locked at the start, and it wins over the
+  workspace rule.
+- Code is English: identifiers, comments, code filenames.
+- One language per document.
 
-## Où vont les artefacts
+## Conventions
 
-| Dossier | Qui écrit | Quoi |
+Run `setup-matt-pocock-skills` once, when the project starts: it writes the tracker
+conventions below, and the spine reads them through this list.
+
+| File | What it holds |
+|---|---|
+| `docs/agents/issue-tracker.md` | the tracker and its conventions |
+| `docs/agents/triage-labels.md` | the triage roles mapped onto this repo's labels |
+| `docs/agents/domain.md` | where the glossary and the ADRs are read from |
+| `docs/git-workflow.md` | this project's git posture |
+
+## Where artifacts go
+
+| Folder | Written by | What |
 |---|---|---|
-| `docs/brainstorms/` | `ce-brainstorm` | exploration, plan requirements-only |
-| `docs/plans/` | `ce-plan` | plans exécutables |
-| `docs/solutions/` | `ce-compound` | problème résolu → correctif |
+| `docs/plans/` | `ce-brainstorm` | the requirements-only unified plan — the WHAT |
+| `docs/ideation/` | `ce-ideate` | ranked directions, HTML by default |
+| `docs/solutions/` | `ce-compound` | one solved problem, as a durable learning |
+| `docs/agents/workflow/<slug>.md` | `orchestrator` (`ticket`, `ship`) | the workflow index: stable identifiers only, never state |
+| `CONTEXT.md`, `docs/adr/` | `domain-modeling` | the glossary and the decisions, created when the first one lands |
+| `CONCEPTS.md`, `STRATEGY.md` | `ce-compound`, `ce-strategy` | created when they have a reason to exist — never by hand |
 
-Les catégories dans `docs/solutions/` sont **émergentes** : on crée un
-sous-dossier quand un thème apparaît, on ne pré-remplit pas un schéma.
+The workflow index sits at `docs/agents/workflow/`; the spine is its only writer.
 
-`CONCEPTS.md` (glossaire) et `STRATEGY.md` (direction produit) n'existent pas
-d'office. Ils sont créés par `ce-compound` et `ce-strategy` le jour où ils ont
-lieu d'être — **ne pas les créer à la main**, leur simple présence change le
-comportement des skills.
+Categories inside `docs/solutions/` are emergent: a sub-folder appears when a theme does.
+
+**The spine** needs an ssh remote, `gh` authenticated, and signed commits from the
+global `commit.gpgsign`. It touches the default branch only for its own index entry.
 
 ## Definition of done
 
-Une tâche est finie quand :
+A task is done when:
 
-- [ ] les commandes de vérification ci-dessus passent ;
-- [ ] {critère propre à ce projet} ;
-- [ ] ce qui a été appris et qui resservira est capitalisé (`ce-compound`) —
-      une fois réellement implémenté **et** testé, pas avant.
+- [ ] the verification commands above pass;
+- [ ] {criterion specific to this project};
+- [ ] what was learned and will serve again is banked (`ce-compound`) — once really
+      implemented **and** tested, not before.
 
-## Discipline générale
+## Discipline
 
-Le routage des skills, les conventions de nommage et les règles de reprise
-vivent à la racine de l'espace projets : [`../AGENTS.md`](../AGENTS.md).
-
-**Ne pas les recopier ici.** S'ils changent, ils changent à un seul endroit.
+Skill routing, folder conventions and adoption rules live at the workspace root:
+[`../AGENTS.md`](../AGENTS.md). **Do not copy them here** — they change in one place.

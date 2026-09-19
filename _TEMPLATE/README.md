@@ -1,10 +1,10 @@
-# {NOM DU PROJET}
+# {PROJECT NAME}
 
-{Une phrase.}
+{One line.}
 
-## Démarrer
+## Start
 
 ```sh
-{installation}
-{lancement}
+{install}
+{run}
 ```
