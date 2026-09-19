@@ -1,14 +1,15 @@
 # webdev-workspace
 
-Private meta-repo for the `~/webdev` workshop layout.
+Private meta-repo for the `~/webdev` workshop layout: the doctrine layer only.
 
 ## What this tracks
 
 | Path | Role |
 |---|---|
 | `AGENTS.md` | Cross-project agent discipline |
+| `_DOCTRINE/` | Reference behind the pointers in `AGENTS.md`: harness portability, adoption |
 | `_TEMPLATE/` | Scaffold copied into new dated projects |
-| `_INCUBATOR/` | Pre-project idea seeds |
+| `_INCUBATOR/` | Idea seeds, plus the journal of each germinated seed |
 
 ## What this deliberately ignores
 
@@ -21,6 +22,7 @@ This repo is the shared doctrine layer. Project code lives beside it as sibling 
 ```text
 ~/webdev/
   AGENTS.md          ← this repo
+  _DOCTRINE/         ← this repo
   _TEMPLATE/         ← this repo
   _INCUBATOR/        ← this repo
   20260602-…/        ← separate repo (ignored here)

@@ -1,162 +1,106 @@
-# ~/webdev — l'espace des projets
+# `~/webdev` — the project workspace
 
-C'est ici que vivent les projets webdev actifs. Un dossier par projet, plus
-`_INCUBATOR/` pour les idées qui ne sont pas encore des projets.
+One dated directory per live project, plus `_INCUBATOR/` for seeds, `_TEMPLATE/` for
+the scaffold, `_DOCTRINE/` for the reference behind the pointers below. No application
+code at this root.
 
-Ce fichier décrit **la discipline** : comment un projet entre, quel skill on
-utilise à quel moment, ce qu'on ne fait pas. Il ne décrit aucun projet en
-particulier — chaque projet porte son propre `AGENTS.md`, issu du gabarit
-[`_TEMPLATE/`](_TEMPLATE/).
+## Golden rule
 
-## Règle d'or pour les agents
+**Run the skill; write no equivalent.** A situation matching a row in *Which skill,
+when* runs that skill — not a hand-rolled faster version of it. A situation matching no
+row is a question: ask, and leave the gap visible.
 
-**Tu utilises les skills listés ici. Tu n'improvises pas d'équivalent.**
+## Precedence
 
-Si une situation correspond à une ligne du tableau « Quel skill, quand », tu
-lances ce skill. Tu ne réécris pas son travail à la main, tu ne fabriques pas ta
-propre version du livrable, tu ne « fais que ça vite fait sans le skill ».
+This file loads in every project; a project's own `AGENTS.md` is more specific, so
+where the two disagree, **the project wins**.
 
-Si aucune ligne ne couvre la situation : **demande**. Ne comble pas le trou en
-inventant une méthode maison.
+## The spine
 
-## Conventions de dossiers
+`orchestrator <phase>` is the build chain. Phases: `spec | ticket | implement | review
+| ship | status` — a bare `orchestrator` runs `status`.
 
-| Élément | Forme | Sens |
+- `spec` opens a unit as **one issue** and gates it: a report-only review settles the WHAT.
+- `ticket` splits the gated spec into issues and writes the **index**.
+- `implement` chains its **tail** in one session: simplify → independent review → committed PR → babysit.
+- The human rebase-merges each PR; `ship` closes the merged work and returns the repo to the default branch.
+
+**The human is the gate between phases.** `ship` never auto-chains.
+
+State is derived from git and GitHub, never written; the one artifact is
+`docs/agents/workflow/<slug>.md`.
+
+## Which skill, when
+
+| Situation | Skill |
+|---|---|
+| An idea to generate and weigh — a direction, a feature not yet shaped | `ce-ideate` |
+| An idea, a doc, or an old project to think through | `ce-brainstorm` |
+| Product direction, roadmap, `STRATEGY.md` | `ce-strategy` |
+| Build work that needs tracked state | `orchestrator <phase>` |
+| A bug, a stack trace, a failing test | `ce-debug` |
+| A hard bug or a performance regression | `diagnosing-bugs` |
+| Code review before shipping | `ce-code-review` |
+| Review of a spec, a plan, a brainstorm | `ce-doc-review` |
+| A measurable metric to move | `ce-optimize` |
+| Browser testing a page | `ce-test-browser` |
+| Adopt or reject a technology, a library, a platform | `ce-pov` |
+| How and why something got its shape | `ce-explain` |
+| A learning worth keeping, after implementation and test | `ce-compound` |
+
+## Language
+
+- **Docs: English.** Code: English — identifiers, comments, code filenames.
+- **A project's own `AGENTS.md` may lock another language** for its docs, and that rule
+  wins over this one. The project names its language there, once, at its start.
+- **One language per document**, start to finish.
+
+## Folders
+
+| Element | Form | Meaning |
 |---|---|---|
-| Projet | `AAAAMMJJ-kebab-nom/` | un projet vivant, daté à son entrée dans cet espace |
-| Méta-défi | `AAAA-{défi}/` | exception assumée (granularité année) : gouvernance / accountability, pas du code applicatif. L'année *est* la date ; l'identité du repo public prime. Précédent : `2026-road-to-six`. |
-| `_INCUBATOR/` | majuscules + `_` **voulus** | les graines d'idées, avant projet. Voir son [`AGENTS.md`](_INCUBATOR/AGENTS.md). |
+| Project | `YYYYMMDD-kebab-name/` | a live project, dated at its entry into this space |
+| Meta-challenge | `YYYY-{challenge}/` | governance or accountability, not application code — the year *is* the date |
+| `_INCUBATOR/` | uppercase + `_` | seeds, before project |
+| `_TEMPLATE/` | uppercase + `_` | the scaffold, copied into a new project |
+| `_DOCTRINE/` | uppercase + `_` | reference behind the pointers in this file |
 
-Pas de code applicatif à la racine de `~/webdev/`.
+## The three doors
 
-## Les trois portes d'entrée
-
-Aucun projet ne commence à travailler avant d'avoir un `AGENTS.md` et une
-structure `docs/`. C'est **indispensable** : sans ça, un agent ne sait pas
-comment travailler dans le projet, ni comment vérifier qu'il n'a rien cassé.
-
-C'est le gabarit [`_TEMPLATE/`](_TEMPLATE/) qui les pose, par simple copie :
+A project starts with an `AGENTS.md` and a `docs/` tree; `_TEMPLATE/` provides both, by
+copy:
 
 ```sh
-cp -r _TEMPLATE/ AAAAMMJJ-nom/
+cp -r _TEMPLATE/ YYYYMMDD-name/
 ```
 
-Puis on remplit les `{…}` de son `AGENTS.md` — mission, stack, commandes de
-vérification, langue. **Poser la doctrine n'est pas une étape du cycle** : c'est
-le setup, une fois, qui fait exister le projet pour que le cycle tourne dedans.
-
-| Porte | Situation | Chemin |
+| Door | Situation | Path |
 |---|---|---|
-| **1** | Idée neuve, vague, sortie du cerveau | `ce-ideate` → `ce-brainstorm` → `_INCUBATOR/` → germination manuelle → copie du gabarit → `ce-plan` → `ce-work` |
-| **2** | Projet à reprendre (code existant, vivant) | `git clone` → gabarit fusionné à la main dans l'existant → `ce-work`, ou `ce-plan` → `ce-work` |
-| **3** | MVP / bout de code qui traîne, mission jamais réfléchie | copie du gabarit → `ce-brainstorm` (réincubation) → `ce-plan` → `ce-work` |
+| **1** | A new, vague idea | `ce-ideate` → germination → `cp _TEMPLATE/` → `orchestrator spec` |
+| **2** | Live code to take over | `git clone` → merge the template **by hand** → `setup-matt-pocock-skills` → `orchestrator spec` |
+| **3** | Code whose mission was never really thought through | `cp _TEMPLATE/` → `ce-brainstorm` (reincubate) → `orchestrator spec` |
 
-Porte 2 : on **fusionne**, on n'écrase pas. Un projet repris a souvent déjà un
-`README` et des conventions — le gabarit complète ce qui manque, il ne remplace
-pas ce qui existe.
+Door 2 **merges** the template into what exists; it never overwrites. Mechanics:
+[`_DOCTRINE/adoption.md`](_DOCTRINE/adoption.md).
 
-La différence entre `ce-ideate` et `ce-brainstorm` n'est pas une question de
-taille : c'est **d'où vient la matière**. Détail dans
+## Seeds
+
+`_INCUBATOR/` holds ideas that are not projects yet; its doctrine and triggers live in
 [`_INCUBATOR/AGENTS.md`](_INCUBATOR/AGENTS.md).
 
-## Quel skill, quand
+**A germinated seed keeps a journal.** Append a dated entry to
+`_INCUBATOR/{slug}/README.md` at every **datable milestone** — a release, a shipped
+slice, a change of direction. Datable means a date: write it the day it happens.
 
-Le cycle, en une ligne :
+## Not done here
 
-```
-(ideate) → brainstorm → plan → work → (compound)
- vaguer     explorer     tâches build    capitaliser
-```
+- Application code lives in a dated project, never at this root.
+- Germination leaves `_INCUBATOR/`; a project is never created from that folder.
+- `~/archived/webdev/` is a frozen reference — read-only.
+- Old projects are taken over one at a time, the day they are worked on: pull, never push.
 
-| Situation | Skill à lancer |
-|---|---|
-| Une idée vague, pas de but, juste un truc qui traîne dans la tête | `ce-ideate` |
-| Une idée à explorer, ou un doc / vieux projet à faire renaître | `ce-brainstorm` |
-| Direction produit, roadmap, `STRATEGY.md` | `ce-strategy` |
-| Transformer une exploration en plan exécutable | `ce-plan` |
-| Exécuter un plan, construire | `ce-work` |
-| Un bug, une stack trace, un test cassé, un comportement faux | `ce-debug` |
-| Relire du code avant de livrer | `ce-code-review` |
-| Relire une spec, un plan, un brainstorm | `ce-doc-review` |
-| Nettoyer / simplifier du code qu'on vient d'écrire | `ce-simplify-code` |
-| Améliorer une métrique mesurable | `ce-optimize` |
-| Committer | `ce-commit` |
-| Livrer : commit → push → PR | `ce-commit-push-pr` |
-| Répondre aux retours d'une PR | `ce-resolve-pr-feedback` |
-| Surveiller une PR jusqu'au merge | `ce-babysit-pr` |
-| Tester dans le navigateur | `ce-test-browser` |
-| Capitaliser un problème résolu (**après** implémentation *et* test) | `ce-compound` |
-| Trancher : adopter ou non une techno / lib / plateforme | `ce-pov` |
-| Poser la doctrine d'un projet (une seule fois) | copie de [`_TEMPLATE/`](_TEMPLATE/) |
+## See also
 
-Hors périmètre webdev : `ce-test-xcode` (iOS).
-
-## Outillage : OMP et Pi
-
-**OMP est l'agent par défaut.** Pi est en évaluation sur le webdev — la décision
-se prendra à l'usage, pas d'avance.
-
-Le seul plugin utilisé est **`compound-engineering`** (les `ce-*`), installé des
-deux côtés. Aucune autre dépendance de plugin : la doctrine de projet vient du
-gabarit local, pas d'un outil tiers.
-
-C'est délibéré. Un espace de travail ne doit pas cesser de fonctionner parce
-qu'un plugin a été désinstallé ou qu'un agent a été retiré de la machine.
-
-Un agent qui ne trouve pas un skill le **dit** — il ne le remplace pas par une
-méthode maison.
-
-## Ce qu'on reprend, et comment
-
-On trie par **nature**, pas par dossier d'origine :
-
-| Nature | Critère | Verbe |
-|---|---|---|
-| **Sorti** | en ligne + historique Git, vivant | **reprendre** (porte 2, continuité de date) |
-| **Prototype** | du code, mais la mission n'a jamais été vraiment réfléchie | **réincuber** (porte 3, nouvelle date) |
-| **Méta-défi** | gouvernance / accountability, pas du code applicatif | **reprendre, à part** (`AAAA-{défi}/`) |
-| **Référence** | archives, prédécesseurs abandonnés, matière première | **dormir** — on n'y touche pas |
-
-Deux règles au-dessus :
-
-- **Pull, pas push.** Un projet n'est converti que le jour où on veut vraiment y
-  travailler. Jamais de migration en masse.
-- **Clone, pas copie.** L'historique Git se préserve : une reprise passe par
-  `git clone` depuis GitHub.
-
-## Langue de la documentation
-
-- **Le code est toujours en anglais** — identifiants, commentaires, noms de
-  fichiers de code. Sans exception.
-- La **doc** suit la langue déjà en place dans le projet ou le fichier.
-- Si rien n'est établi ou que c'est ambigu : **demander**. Jamais de bascule
-  silencieuse vers l'anglais.
-- **Jamais de français et d'anglais mêlés dans un même document.** La cohérence
-  est par document : un projet majoritairement francophone peut héberger un
-  artefact anglophone.
-- La langue de la doc d'un projet se verrouille à son démarrage et se déclare
-  dans son `AGENTS.md`.
-
-## Périssable vs figé
-
-`brainstorm`, `finding` et `plan` sont **périssables** : ce sont des artefacts de
-processus, ils datent, ils s'archivent. `solution`, ADR et doctrine de projet
-sont **figés** : ils font foi dans la durée.
-
-On ne fige (`ce-compound`) qu'une fois la chose réellement implémentée **et
-testée**. Sinon ça reste un finding.
-
-## Ce qui ne se fait pas ici
-
-- Pas de code à la racine de `~/webdev/` — le code vit dans un projet daté.
-- Pas de projet créé depuis `_INCUBATOR/` — la germination sort du dossier.
-- `~/archived/webdev/` est une **référence figée, en lecture seule**. On n'en
-  repart jamais par copie, on ne la modifie pas.
-- Pas de migration d'anciens projets « pendant qu'on y est ». On tire, on ne
-  pousse pas.
-
-## Voir aussi
-
-- [`_INCUBATOR/AGENTS.md`](_INCUBATOR/AGENTS.md) — le cycle des graines.
-- `~/sandbox/` — discussions, questions, dépannages, sujets non structurés.
-  Rapports datés, pas de code, pas de harness.
+- [`_INCUBATOR/AGENTS.md`](_INCUBATOR/AGENTS.md) — the seed cycle
+- [`_DOCTRINE/harness.md`](_DOCTRINE/harness.md) — what OMP and Pi each read
+- [`_DOCTRINE/adoption.md`](_DOCTRINE/adoption.md) — doors 2 and 3
