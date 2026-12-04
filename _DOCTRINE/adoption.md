@@ -1,46 +1,39 @@
-# Adopting existing work
+# Adoption — door 1
 
-Reference behind the pointers in [`../AGENTS.md`](../AGENTS.md). Reach for it when
-picking up something that already exists: an old project, a prototype, an archive.
+Reference behind the pointers in [`../AGENTS.md`](../AGENTS.md). Adoption is the birth
+of a project: it exists nowhere yet, so it takes a date, a mission and a journal, and
+starts from the scaffold.
 
-## Triage by nature
+Doors 2 and 3 are not adoption — they bring an already-developed project into
+conformance. That is **integration**, in [`integration.md`](integration.md).
 
-Not by the folder it came from.
+## Door 1 — a new, vague idea
 
-| Nature | Criterion | Verb |
-|---|---|---|
-| **Shipped** | online and versioned, alive | **adopt** — door 2, it keeps its date |
-| **Prototype** | code, but the mission was never really thought through | **reincubate** — door 3, new date |
-| **Meta-challenge** | governance or accountability, not application code | **adopt, separately** — `YYYY-{challenge}/` |
-| **Reference** | archives, abandoned predecessors, raw material | **sleep** — untouched |
+1. `_INCUBATOR/` holds the seed. Its triggers, its journal and its exit rule are in
+   [`../_INCUBATOR/AGENTS.md`](../_INCUBATOR/AGENTS.md) — read it, do not restate it.
+2. Germination leaves `_INCUBATOR/`. The project is created from the scaffold, never
+   from the incubator folder:
 
-Two rules sit above the table: **pull, not push** (a project is taken over the day it is
-really worked on, never in a batch), and **clone, not copy** (git history survives; an
-adoption starts with `git clone`).
+   ```sh
+   cp -r _TEMPLATE/ YYYYMMDD_name/
+   ```
 
-## Door 2 — an existing project
+3. The new project has an `AGENTS.md` and a `docs/` tree from the first minute.
+   Mission, stack and verification commands are written at birth, not `TODO`: nothing
+   had to be reconstructed, so nothing is a hypothesis.
+4. The seed keeps a journal. A dated entry in `_INCUBATOR/{slug}/README.md` at every
+   datable milestone.
 
-1. `git clone` into a dated directory.
-2. **Merge** `_TEMPLATE/` by hand, in place. A project coming back usually has a README
-   and conventions already: the template completes what is missing and overwrites
-   nothing.
-3. Run `setup-matt-pocock-skills` to write the tracker conventions the spine reads.
-4. Check the spine's preconditions: an ssh remote, `gh` authenticated, the global
-   `commit.gpgsign`. The project says in its own `AGENTS.md` what is missing.
-5. `orchestrator spec` on the first unit.
+## Provisional
 
-An old project arrives with whatever state its previous workflow wrote — a
-`PROGRESS.md`, a tree of slice issues. Converting that state into an index and tickets
-is work of its own, done when the project is actually picked up.
+Two things are not decided yet, and this file is short because of them:
 
-## Door 3 — a prototype
+- Whether a brand-new project runs the **audit** session. The audit exists to check
+  claims against code that was written before the doctrine; a fresh project has no
+  such claims.
+- The first "new idea" session started from `../..` instead of `_INCUBATOR/` will make
+  this door real, and will contradict two rules of `_INCUBATOR/AGENTS.md` — "the tree
+  is the state" and no germination on an agent's own initiative. Adapt then.
 
-1. `cp -r _TEMPLATE/ YYYYMMDD-name/` and fix the mission.
-2. `ce-brainstorm` on the old code as *material*: it is read as context, never resumed.
-3. The old repository switches nature to **reference** and sleeps.
-4. `orchestrator spec` on the first unit.
-
-## Reference material
-
-`~/archived/webdev/` is a frozen reference: read-only, never modified, never copied
-from. An adoption starts at the remote, not in the archive.
+Until one of them happens in a real session, this file claims no more than the four
+steps above.
