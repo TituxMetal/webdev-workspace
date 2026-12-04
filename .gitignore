@@ -5,6 +5,10 @@
 !/.gitignore
 !/README.md
 !/AGENTS.md
+!/WORKFLOW.md
+!/CODE_STYLE.md
+!/TOOLCHAIN.md
+!/STACKS/
 !/_DOCTRINE/
 !/_TEMPLATE/
 !/_INCUBATOR/
