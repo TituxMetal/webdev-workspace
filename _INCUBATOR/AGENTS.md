@@ -44,7 +44,7 @@ It is left as it is: the invariant governs germinations from 2026-09-19 onward.
 
 No agent germinates a seed on its own initiative. Germinating:
 
-1. create the dated project `~/webdev/YYYYMMDD-{slug}/` by copying the scaffold, and
+1. create the dated project `~/webdev/YYYYMMDD_{slug}/` by copying the scaffold, and
    fix its mission;
 2. create `_INCUBATOR/{slug}/`, move the seed's artifacts into it, and write
    `README.md` — the frozen head, then the first journal entry.
@@ -59,7 +59,7 @@ A frozen head that does not perish, then dated entries that are never rewritten:
 ```markdown
 ---
 germinated: YYYY-MM-DD
-project: YYYYMMDD-{slug}
+project: YYYYMMDD_{slug}
 repo: git@github.com:…
 ---
 
@@ -81,5 +81,5 @@ mechanical home: [`../AGENTS.md`](../AGENTS.md).
 - A dormant seed stays. Sleeping is a valid state, not an oversight.
 - An idea born inside an advanced project never moves up here: it stays in that
   project's `docs/ideation/`, and the incubator stays a cold room.
-- `grill-with-docs` is a project skill: it writes `CONTEXT.md` and `docs/adr/` at the
+- `grill-with-docs` is a project skill: it writes `GLOSSARY.md` and `docs/adr/` at the
   repo root, which here would be the doctrine repo.
