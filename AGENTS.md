@@ -4,43 +4,43 @@ One dated directory per live project, plus `_INCUBATOR/` for seeds, `_TEMPLATE/`
 the scaffold, `_DOCTRINE/` for the reference behind the pointers below. No application
 code at this root.
 
+The process contract is [`WORKFLOW.md`](WORKFLOW.md). Read it before any work.
+
 ## Golden rule
 
-**Run the skill; write no equivalent.** A situation matching a row in *Which skill,
-when* runs that skill — not a hand-rolled faster version of it. A situation matching no
-row is a question: ask, and leave the gap visible.
+**Run the skill; write no equivalent.** A situation matching a row in the instrument
+binding table of [`WORKFLOW.md`](WORKFLOW.md#instrument-binding) runs that skill — not a
+hand-rolled faster version of it. A situation matching no row is a question: ask, and
+leave the gap visible.
 
 ## Precedence
 
 This file loads in every project; a project's own `AGENTS.md` is more specific, so
 where the two disagree, **the project wins**.
 
-## The spine
+## Process
 
-`orchestrator <phase>` is the build chain. Phases: `spec | ticket | implement | review
-| ship | status` — a bare `orchestrator` runs `status`.
+The process contract is [`WORKFLOW.md`](WORKFLOW.md): tracks, sizing, documentation
+rules, and the instrument binding. This file does not restate them.
 
-- `spec` opens a unit as **one issue** and gates it: a report-only review settles the WHAT.
-- `ticket` splits the gated spec into issues and writes the **index**.
-- `implement` chains its **tail** in one session: simplify → independent review → committed PR → babysit.
-- The human rebase-merges each PR; `ship` closes the merged work and returns the repo to the default branch.
+Two things it does not carry:
 
-**The human is the gate between phases.** `ship` never auto-chains.
+- **Integration** — the gates an existing project climbs, the three sessions and the
+  scorecard. That is [`_DOCTRINE/integration.md`](_DOCTRINE/integration.md).
+- **Git and GitHub conventions** — the project's own, in its `docs/vcs.md`, seeded from
+  `_TEMPLATE/docs/vcs.md`. A project declares its deviations there, never silently.
 
-State is derived from git and GitHub, never written; the one artifact is
-`docs/agents/workflow/<slug>.md`.
+## Direct skills
 
-## Which skill, when
+For the workflow steps, see the instrument binding table in
+[`WORKFLOW.md`](WORKFLOW.md#instrument-binding). This table covers the direct skills
+outside those steps.
 
 | Situation | Skill |
 |---|---|
-| An idea to generate and weigh — a direction, a feature not yet shaped | `ce-ideate` |
-| An idea, a doc, or an old project to think through | `ce-brainstorm` |
 | Product direction, roadmap, `STRATEGY.md` | `ce-strategy` |
-| Build work that needs tracked state | `orchestrator <phase>` |
 | A bug, a stack trace, a failing test | `ce-debug` |
 | A hard bug or a performance regression | `diagnosing-bugs` |
-| Code review before shipping | `ce-code-review` |
 | Review of a spec, a plan, a brainstorm | `ce-doc-review` |
 | A measurable metric to move | `ce-optimize` |
 | Browser testing a page | `ce-test-browser` |
@@ -59,7 +59,7 @@ State is derived from git and GitHub, never written; the one artifact is
 
 | Element | Form | Meaning |
 |---|---|---|
-| Project | `YYYYMMDD-kebab-name/` | a live project, dated at its entry into this space |
+| Project | `YYYYMMDD_kebab-name/` | a live project, dated at its entry into this space |
 | Meta-challenge | `YYYY-{challenge}/` | governance or accountability, not application code — the year *is* the date |
 | `_INCUBATOR/` | uppercase + `_` | seeds, before project |
 | `_TEMPLATE/` | uppercase + `_` | the scaffold, copied into a new project |
@@ -71,16 +71,22 @@ A project starts with an `AGENTS.md` and a `docs/` tree; `_TEMPLATE/` provides b
 copy:
 
 ```sh
-cp -r _TEMPLATE/ YYYYMMDD-name/
+cp -r _TEMPLATE/ YYYYMMDD_name/
 ```
 
 | Door | Situation | Path |
 |---|---|---|
-| **1** | A new, vague idea | `ce-ideate` → germination → `cp _TEMPLATE/` → `orchestrator spec` |
-| **2** | Live code to take over | `git clone` → merge the template **by hand** → `setup-matt-pocock-skills` → `orchestrator spec` |
-| **3** | Code whose mission was never really thought through | `cp _TEMPLATE/` → `ce-brainstorm` (reincubate) → `orchestrator spec` |
+| **1** | A new, vague idea | `ce-ideate` → germination → `cp _TEMPLATE/` → adoption |
+| **2** | Live code to take over | `git clone` from GitHub → bootstrap → audit → align (the three sessions) |
+| **3** | Code whose mission was never really thought through | `cp _TEMPLATE/` → `ce-brainstorm` (reincubate) → the three sessions |
 
-Door 2 **merges** the template into what exists; it never overwrites. Mechanics:
+**Door 1 is adoption** — the project is born here, and starts from the scaffold alone.
+**Doors 2 and 3 are integration** — the project already exists somewhere and is brought
+into conformance.
+
+Door 2 **merges** the template into what exists; it never overwrites. The three
+sessions, the gates and the scorecard are in
+[`_DOCTRINE/integration.md`](_DOCTRINE/integration.md). Door 1:
 [`_DOCTRINE/adoption.md`](_DOCTRINE/adoption.md).
 
 ## Seeds
@@ -101,6 +107,9 @@ slice, a change of direction. Datable means a date: write it the day it happens.
 
 ## See also
 
+- [`WORKFLOW.md`](WORKFLOW.md) — the process contract
 - [`_INCUBATOR/AGENTS.md`](_INCUBATOR/AGENTS.md) — the seed cycle
-- [`_DOCTRINE/harness.md`](_DOCTRINE/harness.md) — what OMP and Pi each read
-- [`_DOCTRINE/adoption.md`](_DOCTRINE/adoption.md) — doors 2 and 3
+- [`_DOCTRINE/harness.md`](_DOCTRINE/harness.md) — the harness notes
+- [`_DOCTRINE/adoption.md`](_DOCTRINE/adoption.md) — door 1, the birth of a project
+- [`_DOCTRINE/integration.md`](_DOCTRINE/integration.md) — doors 2 and 3, the gates, the
+  sessions, the scorecard

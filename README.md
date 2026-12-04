@@ -7,13 +7,13 @@ Private meta-repo for the `~/webdev` workshop layout: the doctrine layer only.
 | Path | Role |
 |---|---|
 | `AGENTS.md` | Cross-project agent discipline |
-| `_DOCTRINE/` | Reference behind the pointers in `AGENTS.md`: harness portability, adoption |
+| `_DOCTRINE/` | Reference behind the pointers in `AGENTS.md`: harness portability, adoption, integration |
 | `_TEMPLATE/` | Scaffold copied into new dated projects |
 | `_INCUBATOR/` | Idea seeds, plus the journal of each germinated seed |
 
 ## What this deliberately ignores
 
-Dated project directories (`YYYYMMDD-kebab-name/`, year-scoped meta challenges, etc.). Each live project is its own git repository and is cloned independently on each machine.
+Dated project directories (`YYYYMMDD_kebab-name/`, year-scoped meta challenges, etc.). Each live project is its own git repository and is cloned independently on each machine.
 
 ## Machines
 

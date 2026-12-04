@@ -34,35 +34,38 @@ the code alone.
 - Code is English: identifiers, comments, code filenames.
 - One language per document.
 
-## Conventions
+## Agent skills
 
-Run `setup-matt-pocock-skills` once, when the project starts: it writes the tracker
-conventions below, and the spine reads them through this list.
+### Issue tracker
 
-| File | What it holds |
-|---|---|
-| `docs/agents/issue-tracker.md` | the tracker and its conventions |
-| `docs/agents/triage-labels.md` | the triage roles mapped onto this repo's labels |
-| `docs/agents/domain.md` | where the glossary and the ADRs are read from |
-| `docs/git-workflow.md` | this project's git posture |
+{Issues live in GitHub, or name the tracker.} See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+Five state roles, two categories and six work types. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: `GLOSSARY.md` + `docs/adr/`. See `docs/agents/domain.md`.
 
 ## Where artifacts go
 
-| Folder | Written by | What |
+| Path | Written by | What |
 |---|---|---|
-| `docs/plans/` | `ce-brainstorm` | the requirements-only unified plan — the WHAT |
-| `docs/ideation/` | `ce-ideate` | ranked directions, HTML by default |
-| `docs/solutions/` | `ce-compound` | one solved problem, as a durable learning |
-| `docs/agents/workflow/<slug>.md` | `orchestrator` (`ticket`, `ship`) | the workflow index: stable identifiers only, never state |
-| `CONTEXT.md`, `docs/adr/` | `domain-modeling` | the glossary and the decisions, created when the first one lands |
-| `CONCEPTS.md`, `STRATEGY.md` | `ce-compound`, `ce-strategy` | created when they have a reason to exist — never by hand |
+| `GLOSSARY.md` | `domain-modeling` | the product's vocabulary |
+| `docs/adr/` | `domain-modeling` | decisions that are expensive to undo |
+| `docs/architecture.md` | the integration audit, then the project | the product's shape and constraints |
+| `docs/agents/` | integration, then the project | tracker, labels, domain rules, integration scorecard |
+| `docs/ideation/` | `ce-ideate` | ranked directions, when they have lasting value |
+| `docs/solutions/` | `ce-compound` | a recurring problem and its fix |
+| `docs/vcs.md` | the project, from integration | the Git and GitHub conventions, and the deviations it declares |
+| `docs/deployment.md` | the project | the deploy runbook, when the project deploys |
+| `STRATEGY.md` | `ce-strategy` | product direction, when it has a reason to exist |
 
-The workflow index sits at `docs/agents/workflow/`; the spine is its only writer.
+A plan lives in its issue; there is no `docs/plans/` by default. A workflow unit's
+state lives in a tracker milestone, not in a file.
 
 Categories inside `docs/solutions/` are emergent: a sub-folder appears when a theme does.
-
-**The spine** needs an ssh remote, `gh` authenticated, and signed commits from the
-global `commit.gpgsign`. It touches the default branch only for its own index entry.
 
 ## Definition of done
 
@@ -70,10 +73,14 @@ A task is done when:
 
 - [ ] the verification commands above pass;
 - [ ] {criterion specific to this project};
-- [ ] what was learned and will serve again is banked (`ce-compound`) — once really
-      implemented **and** tested, not before.
+- [ ] what was learned and will serve again is banked in `docs/solutions/` — once
+      really implemented **and** tested, not before.
 
 ## Discipline
 
-Skill routing, folder conventions and adoption rules live at the workspace root:
-[`../AGENTS.md`](../AGENTS.md). **Do not copy them here** — they change in one place.
+The process contract is [`../WORKFLOW.md`](../WORKFLOW.md); the workspace folder rules
+are in [`../AGENTS.md`](../AGENTS.md). **Do not copy them here** — they change in one
+place.
+
+Git and GitHub conventions are this project's own: [`docs/vcs.md`](docs/vcs.md). A
+deviation from it is declared in its `## Deviations` section, never silent.
