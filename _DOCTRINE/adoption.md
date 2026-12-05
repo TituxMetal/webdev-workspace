@@ -1,6 +1,6 @@
 # Adoption — door 1
 
-Reference behind the pointers in [`../AGENTS.md`](../AGENTS.md). Adoption is the birth
+Reference behind the pointers in [`../WORKSPACE.md`](../WORKSPACE.md). Adoption is the birth
 of a project: it exists nowhere yet, so it takes a date, a mission and a journal, and
 starts from the scaffold.
 

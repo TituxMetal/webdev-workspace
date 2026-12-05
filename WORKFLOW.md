@@ -1,6 +1,8 @@
 # Workflow
 
-The process contract for every project in this workspace. Read it before any work.
+The process contract for work on this workspace and for integrating a project into it.
+It is not discovered from a project session: a doctrine session names it.
+
 A project's own `AGENTS.md` overrides it where the two disagree, and says why.
 
 This file is one of four global layers:

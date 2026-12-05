@@ -78,9 +78,9 @@ A task is done when:
 
 ## Discipline
 
-The process contract is [`../WORKFLOW.md`](../WORKFLOW.md); the workspace folder rules
-are in [`../AGENTS.md`](../AGENTS.md). **Do not copy them here** — they change in one
-place.
+The process contract is [`../WORKFLOW.md`](../WORKFLOW.md); the workspace's own rules
+are in [`../WORKSPACE.md`](../WORKSPACE.md). **Do not copy them here** — they change in
+one place, and neither is discovered from this project: name them when you need them.
 
 Git and GitHub conventions are this project's own: [`docs/vcs.md`](docs/vcs.md). A
 deviation from it is declared in its `## Deviations` section, never silent.

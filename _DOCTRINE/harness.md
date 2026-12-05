@@ -1,6 +1,6 @@
 # Harness notes
 
-Reference behind the pointers in [`../AGENTS.md`](../AGENTS.md). Reach for it when
+Reference behind the pointers in [`../WORKSPACE.md`](../WORKSPACE.md). Reach for it when
 adding a mechanism to the doctrine, or when a harness reads something different from
 what the doctrine assumes.
 
@@ -10,6 +10,17 @@ what the doctrine assumes.
 |---|---|---|
 | `AGENTS.md` (cwd + ancestors) | ✅ walk bounded at the repo root, home excluded | ✅ walk **unbounded**, up to the filesystem root |
 | `~/.agents/skills/` | ✅ provider `agents` | ✅ exposed as symlinks under `~/.pi/agent/skills/` |
+
+## The consequence for what is discovered
+
+A dated project is its own repository, so OMP, bounded at the repo root, never reaches
+`~/webdev` from inside one. Pi's unbounded walk would reach it every time — which is why
+the workspace entry point is named `WORKSPACE.md` and not `AGENTS.md`.
+
+The result is one mechanism for both harnesses: **no workspace file is discovered from
+a project**. A doctrine session names `WORKSPACE.md`, then `WORKFLOW.md` and whatever
+else it needs. An autonomous project's session loads nothing from here, so its own
+`AGENTS.md` is the law without a precedence clause to say so.
 
 ## The skill store
 

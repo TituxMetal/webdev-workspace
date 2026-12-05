@@ -72,7 +72,7 @@ Origin: <seed file> — <the idea in one line>.
 ```
 
 Write on a **datable milestone**, never "when I think of it". The obligation has a
-mechanical home: [`../AGENTS.md`](../AGENTS.md).
+mechanical home: [`../WORKSPACE.md`](../WORKSPACE.md).
 
 ## Rules
 

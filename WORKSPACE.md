@@ -4,7 +4,11 @@ One dated directory per live project, plus `_INCUBATOR/` for seeds, `_TEMPLATE/`
 the scaffold, `_DOCTRINE/` for the reference behind the pointers below. No application
 code at this root.
 
-The process contract is [`WORKFLOW.md`](WORKFLOW.md). Read it before any work.
+**This file is not discovered.** It is named `WORKSPACE.md` so that no project session
+below this root loads it: a harness that walks upward finds no `AGENTS.md` here, and
+`_DOCTRINE/harness.md` records why. Read it when you work on the workspace itself, or
+when you integrate a project. The doctrine is reference otherwise, and a project's own
+`AGENTS.md` is the law inside that project.
 
 ## Golden rule
 
@@ -12,11 +16,6 @@ The process contract is [`WORKFLOW.md`](WORKFLOW.md). Read it before any work.
 binding table of [`WORKFLOW.md`](WORKFLOW.md#instrument-binding) runs that skill — not a
 hand-rolled faster version of it. A situation matching no row is a question: ask, and
 leave the gap visible.
-
-## Precedence
-
-This file loads in every project; a project's own `AGENTS.md` is more specific, so
-where the two disagree, **the project wins**.
 
 ## Process
 
@@ -97,13 +96,6 @@ sessions, the gates and the scorecard are in
 **A germinated seed keeps a journal.** Append a dated entry to
 `_INCUBATOR/{slug}/README.md` at every **datable milestone** — a release, a shipped
 slice, a change of direction. Datable means a date: write it the day it happens.
-
-## Not done here
-
-- Application code lives in a dated project, never at this root.
-- Germination leaves `_INCUBATOR/`; a project is never created from that folder.
-- `~/archived/webdev/` is a frozen reference — read-only.
-- Old projects are taken over one at a time, the day they are worked on: pull, never push.
 
 ## See also
 

@@ -1,8 +1,11 @@
 # Integrating existing work
 
-Reference behind the pointers in [`../AGENTS.md`](../AGENTS.md). Reach for it when
-bringing an already-developed project into conformance with the doctrine: an old
+Reference behind the pointers in [`../WORKSPACE.md`](../WORKSPACE.md). Reach for it
+when bringing an already-developed project into conformance with the doctrine: an old
 project, a prototype, an archive.
+
+Nothing in `~/webdev` is discovered from a project: this file, `WORKFLOW.md` and the
+doctrine are loaded by naming them, and the sessions below say which.
 
 **Integration is not adoption.** Adoption is a birth: a project that exists nowhere yet
 takes a date, a mission and a journal, and starts from `_TEMPLATE/`. That is door 1,
@@ -81,6 +84,8 @@ Vocabulary:
 
 ### Session 1 — bootstrap, at the workspace root
 
+- Read `WORKSPACE.md` and `WORKFLOW.md` here: nothing in `~/webdev` is discovered from
+  a project, so the doctrine is loaded by naming it.
 - Verify that the existing working clone is **level** on its derived default
   branch. If local commits are not pushed, push them or record why not.
 - Clone from GitHub into `~/webdev/YYYYMMDD_kebab-name/`.
@@ -103,6 +108,8 @@ Vocabulary:
 
 Read-only on the code and the existing docs.
 
+- Load the doctrine by name — `../WORKSPACE.md`, `../WORKFLOW.md`, `../CODE_STYLE.md`,
+  the selected `../STACKS/*.md`, `../TOOLCHAIN.md`.
 - Run the verification commands **before** judging style.
 - Produce a **scorecard** (see below): PASS or FAIL per check, with the evidence.
 - Classify every finding:
