@@ -3,7 +3,7 @@
 The process contract for work on this workspace and for integrating a project into it.
 It is not discovered from a project session: a doctrine session names it.
 
-A project's own `AGENTS.md` overrides it where the two disagree, and says why.
+A project's own `AGENTS.md` and `WORKFLOW.md` override it where the two disagree.
 
 This file is one of four global layers:
 
@@ -33,13 +33,8 @@ in its own `AGENTS.md`, and says why.
 
 ### Sizing
 
-A pull request targets **400 changed lines and 10 files**, excluding generated
-files and the dependency lockfile. The hard ceiling is **800 lines**.
-
-One pull request carries one subject. Above the ceiling, split; do not explain.
-
-The 10-file limit is deliberately tight: it forces better-sized features. Revisit
-it after real use, not before.
+One pull request carries one subject. A pull request that needs a table of contents
+is two.
 
 ## Documentation
 
@@ -91,6 +86,7 @@ Other rules:
 | Step | Today's instrument | If absent or replaced |
 |---|---|---|
 | Frame | `ce-ideate`, `ce-brainstorm` | conversation plus a short brief |
+| Frame an XL effort | `wayfinder` | a short map issue, decisions worked in order |
 | Shape | `grill-with-docs` | `grilling` |
 | Specify | `to-spec`, or by hand | write the issue by hand |
 | Split | `to-tickets` | split by hand |
@@ -108,6 +104,8 @@ Changing the skill stack is a one-line edit, not a doctrine rewrite.
   holds defaults, never pins: a pin is a fact about one project and lives in it.
 - It does not state a project's mission, stack or verification commands. That is
   the project's `AGENTS.md`.
+- It does not carry the agent process a project session runs under. That is the
+  project's `WORKFLOW.md`, seeded from `_TEMPLATE/WORKFLOW.md`.
 - It does not name a skill as mandatory outside the binding table.
 
 ## See also

@@ -48,6 +48,12 @@ Five state roles, two categories and six work types. See `docs/agents/triage-lab
 
 Single-context: `GLOSSARY.md` + `docs/adr/`. See `docs/agents/domain.md`.
 
+### Surfaces
+
+{Where this project declares its visible surfaces, or delete this section: a project
+with no user-facing surface has none.} A ticket touching a declared surface carries
+that profile's checks as acceptance criteria. See `WORKFLOW.md` §2.
+
 ## Where artifacts go
 
 | Path | Written by | What |
@@ -56,6 +62,7 @@ Single-context: `GLOSSARY.md` + `docs/adr/`. See `docs/agents/domain.md`.
 | `docs/adr/` | `domain-modeling` | decisions that are expensive to undo |
 | `docs/architecture.md` | the integration audit, then the project | the product's shape and constraints |
 | `docs/agents/` | integration, then the project | tracker, labels, domain rules, integration scorecard |
+| `WORKFLOW.md` | the scaffold, then the project | agent sizing, implement order, review triage |
 | `docs/ideation/` | `ce-ideate` | ranked directions, when they have lasting value |
 | `docs/solutions/` | `ce-compound` | a recurring problem and its fix |
 | `docs/vcs.md` | the project, from integration | the Git and GitHub conventions, and the deviations it declares |
@@ -78,9 +85,8 @@ A task is done when:
 
 ## Discipline
 
-The process contract is [`../WORKFLOW.md`](../WORKFLOW.md); the workspace's own rules
-are in [`../WORKSPACE.md`](../WORKSPACE.md). **Do not copy them here** — they change in
-one place, and neither is discovered from this project: name them when you need them.
+Agent process — sizing, grill depth, implement/review/push order, review triage:
+[`WORKFLOW.md`](WORKFLOW.md). Those rules override skill defaults when they conflict.
 
 Git and GitHub conventions are this project's own: [`docs/vcs.md`](docs/vcs.md). A
 deviation from it is declared in its `## Deviations` section, never silent.
